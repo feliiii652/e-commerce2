@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment - FeliStore Luxury</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="max-w-md w-full bg-white rounded-[3rem] shadow-2xl overflow-hidden border border-white relative">
+        
+        <div class="bg-slate-900 p-8 text-center text-white">
+            <div class="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-[0_0_20px_rgba(236,72,153,0.5)] animate-bounce">
+                <i class="fa-solid fa-hourglass-half text-2xl"></i>
+            </div>
+            <h2 class="text-xl font-black uppercase tracking-widest">Menunggu Pembayaran</h2>
+            <p class="text-[10px] text-slate-400 font-bold mt-2 uppercase tracking-[0.2em]">Order ID #{{ o.id }}</p>
+        </div>
+
+        <div class="p-8">
+            <div class="text-center mb-8">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Total Tagihan</p>
+                <h1 class="text-4xl font-black text-slate-800 tracking-tighter">
+                    Rp {{ "{:,.0f}".format(o.total_price) }}
+                </h1>
+                <div class="inline-block bg-pink-50 text-pink-600 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest mt-2 border border-pink-100">
+                    Batas Waktu: 24 Jam
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-6 rounded-[2rem] border border-slate-100 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/2560px-Bank_Central_Asia.svg.png" class="h-4 opacity-70">
+                    <span class="text-[10px] font-black text-slate-400 uppercase">Transfer Bank</span>
+                </div>
+                <div class="flex justify-between items-end">
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">No. Rekening</p>
+                        <p class="text-xl font-black text-slate-800 tracking-tight mt-1">123-456-7890</p>
+                        <p class="text-xs font-bold text-slate-500 mt-1">a.n FeliStore Official</p>
+                    </div>
+                    <button onclick="navigator.clipboard.writeText('1234567890'); alert('No. Rekening Disalin!')" class="text-pink-500 text-xs font-black uppercase hover:underline">
+                        Salin
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 py-4 border-t border-dashed border-slate-200">
+                <img src="{{ url_for('static', filename='uploads/' + o.image) }}" class="w-12 h-12 rounded-xl object-cover">
+                <div>
+                    <h4 class="font-bold text-slate-800 text-xs">{{ o.product_name }}</h4>
+                    <p class="text-[10px] text-slate-400 font-bold">{{ o.quantity }} Barang • {{ o.shipping_service }}</p>
+                </div>
+            </div>
+
+            <div class="mt-6 space-y-3">
+                <a href="https://wa.me/6281234567890?text=Halo%20Admin%20FeliStore,%20saya%20sudah%20transfer%20untuk%20Order%20ID%20%23{{ o.id }}" target="_blank" class="block w-full bg-green-500 text-white py-4 rounded-2xl text-center font-black text-[10px] uppercase tracking-widest hover:bg-green-600 transition shadow-lg shadow-green-200">
+                    <i class="fa-brands fa-whatsapp mr-2 text-lg"></i> Konfirmasi via WhatsApp
+                </a>
+                <a href="{{ url_for('customer.dashboard') }}" class="block w-full bg-slate-100 text-slate-400 py-4 rounded-2xl text-center font-black text-[10px] uppercase tracking-widest hover:bg-slate-200 transition">
+                    Cek Status Pesanan
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

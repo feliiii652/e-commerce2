@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Edit Produk - FeliStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 flex items-center justify-center min-h-screen p-6">
+    <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl w-full max-w-md">
+        <h2 class="text-3xl font-black mb-2">Edit Item ✏️</h2>
+        <p class="text-slate-400 text-[10px] font-bold uppercase mb-8">Update Product Information</p>
+
+        <form action="/admin/update/{{ p.id }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <input type="text" name="name" value="{{ p.product_name }}" class="w-full p-4 bg-slate-50 rounded-2xl border" required>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <input type="number" name="price" value="{{ p.price }}" class="w-full p-4 bg-slate-50 rounded-2xl border" required>
+                <input type="number" name="stock" value="{{ p.stock }}" class="w-full p-4 bg-slate-50 rounded-2xl border" required>
+            </div>
+
+            <div class="p-4 bg-pink-50 rounded-2xl border border-pink-100">
+                <p class="text-[10px] font-bold text-pink-500 mb-2 uppercase">Gambar Saat Ini</p>
+                <img src="{{ url_for('static', filename='uploads/' + p.image) }}" class="h-20 w-20 object-cover rounded-xl mb-3">
+                <input type="file" name="image" class="text-xs text-slate-500">
+                <p class="text-[9px] text-slate-400 mt-1">*Kosongkan jika tidak ingin ganti gambar</p>
+            </div>
+
+            <button type="submit" class="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-pink-600 transition">UPDATE DATA</button>
+            <a href="/admin/dashboard" class="block text-center text-slate-400 font-bold uppercase text-xs mt-4">Batal</a>
+        </form>
+    </div>
+</body>
+</html>

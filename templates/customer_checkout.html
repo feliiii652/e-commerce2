@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - FeliStore Luxury</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        /* Tambahan: Penanda Field Wajib Diisi */
+        input:invalid,
+        select:invalid,
+        textarea:invalid {
+            border-color: #cbd5e1;
+            /* Warna standar */
+        }
+
+        input:focus:invalid,
+        select:focus:invalid,
+        textarea:focus:invalid {
+            border-color: #ef4444;
+            /* Merah kalau kosong pas diklik */
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+    </style>
+</head>
+
+<body class="text-slate-800 antialiased">
+
+    <div class="max-w-xl mx-auto px-6 py-12">
+        <a href="{{ url_for('customer.dashboard') }}"
+            class="inline-flex items-center gap-2 text-slate-400 hover:text-pink-600 transition mb-8 font-bold text-[10px] uppercase tracking-widest">
+            <i class="fa-solid fa-arrow-left"></i> Kembali Belanja
+        </a>
+
+        <div
+            class="bg-white rounded-[3.5rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.05)] overflow-hidden border border-white">
+
+            <div class="bg-slate-900 p-10 text-center text-white relative">
+                <h1 class="text-3xl font-black italic tracking-tighter uppercase">ORDER <span
+                        class="text-pink-500">SUMMARY</span></h1>
+                <p class="text-[9px] font-black uppercase tracking-[0.4em] mt-2 opacity-40">FeliStore Secure Checkout
+                </p>
+                <div
+                    class="absolute -bottom-6 right-10 w-12 h-12 bg-pink-500 rounded-2xl rotate-12 flex items-center justify-center shadow-xl shadow-pink-500/20">
+                    <i class="fa-solid fa-bag-shopping text-white text-xl"></i>
+                </div>
+            </div>
+
+            <div class="p-10">
+                <div class="bg-slate-50/50 rounded-[2.5rem] p-8 border border-slate-50 mb-10">
+                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6">Daftar Item</h3>
+
+                    {% if items %}
+                    {% for item in items %}
+                    <div class="flex items-center gap-6 mb-6 pb-6 border-b border-slate-200/50 last:border-0 last:pb-0">
+                        <img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                            class="w-20 h-20 object-cover rounded-2xl shadow-md border-2 border-white">
+                        <div class="flex-1">
+                            <h4 class="font-black text-slate-800 text-sm leading-tight">{{ item.product_name }}</h4>
+                            <p class="text-xs text-slate-400 font-bold mt-1">{{ item.qty }} x Rp {{
+                                "{:,.0f}".format(item.price) }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% elif p %}
+                    <div class="flex items-center gap-6">
+                        <img src="{{ url_for('static', filename='uploads/' + p.image) }}"
+                            class="w-24 h-24 object-cover rounded-3xl shadow-lg border-2 border-white">
+                        <div class="flex-1">
+                            <span
+                                class="text-[8px] font-black text-pink-500 uppercase tracking-widest bg-pink-50 px-3 py-1 rounded-full">Single
+                                Item</span>
+                            <h4 class="font-black text-xl text-slate-800 mt-2 leading-tight">{{ p.product_name }}</h4>
+                            <p class="text-sm text-slate-400 font-bold">{{ qty }} x Rp {{ "{:,.0f}".format(p.price) }}
+                            </p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="mt-6 p-4 bg-pink-50 rounded-2xl border border-pink-100 flex gap-3">
+                        <input type="text" id="voucherInput" placeholder="Punya kode voucher?"
+                            class="flex-1 bg-white border-none rounded-xl px-4 py-2 text-xs font-bold outline-none">
+                        <button type="button" onclick="applyVoucher()"
+                            class="bg-pink-600 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase">Klaim</button>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-dashed border-slate-200 space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400 font-bold text-xs uppercase tracking-widest">Subtotal</span>
+                            <span id="subtotal-display" data-price="{{ total }}">Rp {{ "{:,.0f}".format(total) }}</span>
+                        </div>
+
+                        {% if discount > 0 %}
+                        <div class="flex justify-between text-pink-600 font-bold text-[10px] uppercase">
+                            <span>Diskon ({{ voucher }})</span>
+                            <span>- Rp {{ "{:,.0f}".format(discount) }}</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400 font-bold text-xs uppercase tracking-widest">Ongkir</span>
+                            <span class="text-pink-500 font-black" id="ongkir-display">Rp 0</span>
+                        </div>
+
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                            <span class="text-[11px] font-black uppercase text-slate-900">Total Tagihan</span>
+                            <span class="text-3xl font-black text-pink-600 tracking-tighter" id="total-display">
+                                Rp {{ "{:,.0f}".format(total) }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="{{ url_for('customer.process_order') }}" method="POST" class="space-y-6">
+
+                    {% if items %}
+                    <input type="hidden" name="checkout_type" value="cart">
+                    {% else %}
+                    <input type="hidden" name="checkout_type" value="direct">
+                    <input type="hidden" name="product_id" value="{{ p.id }}">
+                    <input type="hidden" name="qty" value="{{ qty }}">
+                    {% endif %}
+
+                    <input type="hidden" name="voucher_code" value="{{ voucher }}">
+                    <input type="hidden" name="shipping_cost" id="shipping-cost-input" value="0">
+
+                    <div class="space-y-4 text-left">
+                        <div>
+                            <label
+                                class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4 mb-2 block">Alamat
+                                Lengkap (Jalan/No. Rumah) <span class="text-red-500">*</span></label>
+                            <textarea name="address" required
+                                class="w-full bg-slate-50 border border-slate-100 rounded-[2rem] px-6 py-4 text-xs font-bold outline-none focus:ring-4 focus:ring-pink-50 transition-all invalid:ring-red-500/20"
+                                placeholder="Wajib diisi: Jl. Perjuangan No. 123"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex gap-2">
+                                <div class="flex-1">
+                                    <label
+                                        class="text-[8px] font-black text-slate-400 uppercase tracking-tighter ml-2 mb-1 block">RT
+                                        <span class="text-red-500">*</span></label>
+                                    <input type="text" name="rt" placeholder="001" required
+                                        class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-4 py-3 text-xs font-bold outline-none focus:ring-4 focus:ring-pink-50 transition-all">
+                                </div>
+                                <div class="flex-1">
+                                    <label
+                                        class="text-[8px] font-black text-slate-400 uppercase tracking-tighter ml-2 mb-1 block">RW
+                                        <span class="text-red-500">*</span></label>
+                                    <input type="text" name="rw" placeholder="005" required
+                                        class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-4 py-3 text-xs font-bold outline-none focus:ring-4 focus:ring-pink-50 transition-all">
+                                </div>
+                            </div>
+                            <div>
+                                <label
+                                    class="text-[8px] font-black text-slate-400 uppercase tracking-tighter ml-2 mb-1 block">Desa/Kelurahan
+                                    <span class="text-red-500">*</span></label>
+
+                                <input type="text" name="desa" placeholder="Nama Desa" required
+                                    oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                                    class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-4 py-3 text-xs font-bold outline-none focus:ring-4 focus:ring-pink-50 transition-all invalid:text-red-500">
+
+                                <p class="text-[8px] text-pink-500 mt-1 italic ml-2 hidden peer-invalid:block">Hanya
+                                    boleh huruf ya!</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                class="text-[8px] font-black text-slate-400 uppercase tracking-tighter ml-2 mb-1 block">Kecamatan
+                                <span class="text-red-500">*</span></label>
+                            <input type="text" name="kecamatan" placeholder="Nama Kecamatan" required
+                                class="w-full bg-slate-50 border border-slate-100 rounded-2xl px-4 py-3 text-xs font-bold outline-none focus:ring-4 focus:ring-pink-50 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mt-6">
+                        <div class="relative">
+                            <label
+                                class="text-[8px] font-black text-slate-400 uppercase tracking-tighter ml-2 mb-1 block">Pilih
+                                Kurir <span class="text-red-500">*</span></label>
+                            <select name="shipping" id="courier-select" onchange="hitungTotal()" required
+                                class="w-full bg-slate-50 border border-slate-100 rounded-[1.5rem] py-4 px-6 text-[10px] font-black uppercase tracking-widest outline-none focus:ring-4 focus:ring-pink-100 appearance-none cursor-pointer invalid:text-slate-400">
+                                <option value="" data-price="0">-- Pilih Ekspedisi --</option>
+                                <option value="J&T Express" data-price="7000">J&T Express (Rp 7.000)</option>
+                                <option value="SiCepat" data-price="15000">SiCepat (Rp 15.000)</option>
+                                <option value="JNE Regular" data-price="14000">JNE Regular (Rp 14.000)</option>
+                                <option value="Instant (Gojek/Grab)" data-price="35000">Instant (Rp 35.000)</option>
+                            </select>
+                            <i
+                                class="fa-solid fa-chevron-down absolute right-6 top-2/3 -translate-y-1/2 text-slate-300 text-[10px] pointer-events-none"></i>
+                        </div>
+
+                        <div class="relative">
+                            <label
+                                class="text-[8px] font-black text-slate-400 uppercase tracking-tighter ml-2 mb-1 block">Pembayaran
+                                <span class="text-red-500">*</span></label>
+                            <select name="payment_method" required
+                                class="w-full bg-slate-50 border border-slate-100 rounded-[1.5rem] py-4 px-6 text-[10px] font-black uppercase tracking-widest outline-none focus:ring-4 focus:ring-pink-100 appearance-none cursor-pointer invalid:text-slate-400">
+                                <option value="">-- Metode Bayar --</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="E-Wallet">E-Wallet (Dana/OVO)</option>
+                                <option value="COD">COD (Bayar di Tempat)</option>
+                            </select>
+                            <i
+                                class="fa-solid fa-chevron-down absolute right-6 top-2/3 -translate-y-1/2 text-slate-300 text-[10px] pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-slate-900 text-white py-6 rounded-[2rem] font-black text-[11px] uppercase tracking-[0.2em] shadow-2xl hover:bg-pink-600 transition-all mt-6 transform hover:-translate-y-1 active:scale-95 shadow-pink-500/10">
+                        Konfirmasi & Bayar Sekarang
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <p class="text-center text-slate-300 font-bold text-[9px] uppercase tracking-widest mt-10 italic">
+            <i class="fa-solid fa-shield-halved mr-2"></i> Secure Transaction by FeliStore Cloud
+        </p>
+    </div>
+
+    <script>
+        // 1. Fungsi Klaim Voucher
+        function applyVoucher() {
+            const code = document.getElementById('voucherInput').value;
+            if (code) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('voucher', code);
+                window.location.href = url.href;
+            } else {
+                alert("Isi kode vouchernya dulu ya, Fel!");
+            }
+        }
+
+        // 2. Fungsi Hitung Total Otomatis
+        function hitungTotal() {
+            // Ambil elemen
+            let courierSelect = document.getElementById('courier-select');
+            let subtotalElem = document.getElementById('subtotal-display');
+            let ongkirElem = document.getElementById('ongkir-display');
+            let totalElem = document.getElementById('total-display');
+            let shippingInput = document.getElementById('shipping-cost-input');
+
+            // Ambil nilai harga
+            let subtotal = parseInt(subtotalElem.getAttribute('data-price')) || 0;
+
+            // Ambil harga ongkir dari opsi yang dipilih
+            let selectedOption = courierSelect.options[courierSelect.selectedIndex];
+            let ongkir = parseInt(selectedOption.getAttribute('data-price')) || 0;
+
+            // Hitung total baru
+            let totalAkhir = subtotal + ongkir;
+
+            // Update tampilan ke format Rupiah Indonesia
+            ongkirElem.innerText = "Rp " + ongkir.toLocaleString('id-ID');
+            totalElem.innerText = "Rp " + totalAkhir.toLocaleString('id-ID');
+
+            // Masukkan nilai ongkir ke input hidden biar terkirim ke Python
+            shippingInput.value = ongkir;
+        }
+    </script>
+</body>
+
+</html>

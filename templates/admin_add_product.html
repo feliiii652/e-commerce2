@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>FeliStore Admin - New Item</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 md:p-8">
+
+    <div class="max-w-xl w-full bg-white rounded-[3rem] shadow-[0_32px_64px_-15px_rgba(0,0,0,0.1)] overflow-hidden border border-white">
+        
+        <div class="bg-slate-900 p-10 text-center text-white relative">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#grid)" /></svg>
+            </div>
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-pink-500 rounded-2xl mb-4 rotate-3 shadow-lg shadow-pink-500/30">
+                <i class="fa-solid fa-plus text-2xl"></i>
+            </div>
+            <h2 class="text-3xl font-black tracking-tighter italic uppercase">Add New Product</h2>
+            <p class="text-[9px] font-black uppercase tracking-[0.4em] mt-2 text-pink-400">Inventory Management System</p>
+        </div>
+
+        <form action="/admin/product/new" method="POST" enctype="multipart/form-data" class="p-8 md:p-12 space-y-8">
+            
+            <div class="space-y-2">
+                <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">Product Name</label>
+                <div class="relative">
+                    <input type="text" name="name" placeholder="Ex: Oversized Hoodie Charcoal" required
+                        class="w-full px-8 py-5 bg-slate-50 border border-slate-100 rounded-[2rem] focus:ring-4 focus:ring-pink-100 focus:bg-white transition-all outline-none font-bold text-slate-700 placeholder:text-slate-300">
+                    <i class="fa-solid fa-tag absolute right-8 top-1/2 -translate-y-1/2 text-slate-200"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">Category</label>
+                    <select name="category" required
+                        class="w-full bg-slate-50 border border-slate-100 rounded-[2rem] py-5 px-8 text-sm font-bold outline-none focus:ring-4 focus:ring-pink-100 transition-all appearance-none cursor-pointer">
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="Hoodie">Hoodie</option>
+                        <option value="Kaos">Kaos</option>
+                        <option value="Blouse">Blouse</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">Stock Availability</label>
+                    <input type="number" name="stock" placeholder="0" required
+                        class="w-full px-8 py-5 bg-slate-50 border border-slate-100 rounded-[2rem] focus:ring-4 focus:ring-pink-100 transition-all outline-none font-bold">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">Price (IDR)</label>
+                    <input type="number" name="price" placeholder="275000" required
+                        class="w-full px-8 py-5 bg-slate-50 border border-slate-100 rounded-[2rem] focus:ring-4 focus:ring-pink-100 transition-all outline-none font-bold">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">TikTok Promo Link</label>
+                    <input type="url" name="tiktok_link" placeholder="https://..."
+                        class="w-full px-8 py-5 bg-slate-50 border border-slate-100 rounded-[2rem] focus:ring-4 focus:ring-pink-100 transition-all outline-none font-bold">
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4">Product Image</label>
+                <div class="relative">
+                    <input type="file" name="image" id="imageInput" accept="image/*" required class="hidden" onchange="previewImage(event)">
+                    <label for="imageInput" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-100 rounded-[2rem] bg-slate-50 cursor-pointer hover:bg-pink-50 hover:border-pink-200 transition-all group">
+                        <i class="fa-solid fa-cloud-arrow-up text-slate-300 group-hover:text-pink-500 mb-2 transition-colors"></i>
+                        <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest group-hover:text-pink-600">Click to upload photo</span>
+                    </label>
+                </div>
+                
+                <div id="previewContainer" class="hidden mt-4 p-4 bg-white rounded-[2rem] border-2 border-slate-50 flex items-center gap-4 animate-fade-in">
+                    <img id="imagePreview" src="#" class="w-16 h-16 object-cover rounded-xl shadow-lg">
+                    <div class="flex-1">
+                        <p id="fileName" class="text-[10px] font-black text-slate-700 truncate w-40"></p>
+                        <p class="text-[8px] text-pink-500 font-bold uppercase tracking-widest">Image ready to upload ✨</p>
+                    </div>
+                    <button type="button" onclick="resetImage()" class="text-slate-300 hover:text-red-500 transition-colors p-2"><i class="fa-solid fa-circle-xmark text-xl"></i></button>
+                </div>
+            </div>
+
+            <div class="pt-6 space-y-4">
+                <button type="submit" class="w-full bg-slate-900 text-white py-6 rounded-[2rem] font-black uppercase tracking-widest hover:bg-pink-600 transition-all shadow-xl transform hover:-translate-y-1 active:scale-[0.98]">
+                    Save Product to Inventory
+                </button>
+                <a href="/admin/dashboard" class="block text-center text-[10px] font-black text-slate-300 uppercase tracking-widest hover:text-slate-900 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Cancel & Return
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const input = event.target;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('fileName').textContent = input.files[0].name;
+                    document.getElementById('previewContainer').classList.remove('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        function resetImage() {
+            document.getElementById('imageInput').value = "";
+            document.getElementById('previewContainer').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

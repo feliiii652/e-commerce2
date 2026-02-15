@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Detail #{{ o.id }} - FeliStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 p-6 md:p-12">
+    <div class="max-w-2xl mx-auto bg-white rounded-[3rem] shadow-2xl overflow-hidden border border-white">
+        <div class="bg-slate-900 p-10 text-white text-center">
+            <h2 class="text-2xl font-black italic tracking-tighter uppercase">ORDER <span class="text-pink-500">RECEIPT</span></h2>
+            <p class="text-[9px] font-black uppercase tracking-[0.4em] mt-2 text-slate-400">Transaction ID: #FLS-{{ o.id }}</p>
+        </div>
+
+        <div class="p-10 space-y-8">
+            <div class="flex items-center gap-6 pb-8 border-b border-slate-50">
+                <img src="{{ url_for('static', filename='uploads/' + o.image) }}" class="w-20 h-20 object-cover rounded-2xl shadow-lg">
+                <div>
+                    <h4 class="font-black text-slate-800">{{ o.product_name }}</h4>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">{{ o.quantity }} Unit x Rp {{ "{:,.0f}".format(o.unit_price) }}</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 text-[10px]">
+                <div>
+                    <p class="font-black text-slate-300 uppercase tracking-widest mb-2">Shipping To</p>
+                    <p class="font-bold text-slate-700 leading-relaxed">{{ o.address }}</p>
+                    <p class="text-pink-500 font-black mt-2 uppercase tracking-tighter italic">{{ o.shipping_service }}</p>
+                </div>
+                <div>
+                    <p class="font-black text-slate-300 uppercase tracking-widest mb-2">Payment Method</p>
+                    <p class="font-bold text-slate-700 uppercase">{{ o.payment_method }}</p>
+                    <span class="mt-2 inline-block px-3 py-1 bg-slate-100 rounded-full font-black text-slate-500 italic">{{ o.status }}</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-8 rounded-[2rem] flex justify-between items-center">
+                <span class="font-black text-slate-400 uppercase tracking-[0.2em] text-xs">Total Amount</span>
+                <span class="text-2xl font-black text-slate-900 tracking-tighter">Rp {{ "{:,.0f}".format(o.total_price) }}</span>
+            </div>
+
+            <a href="{{ url_for('customer.view_orders') }}" class="block text-center text-[10px] font-black text-slate-300 uppercase tracking-widest hover:text-pink-500 transition">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Kembali ke Riwayat
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Portal - FeliStore Logistics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+
+    <aside class="w-20 lg:w-64 bg-white border-r border-slate-100 flex flex-col fixed h-full z-50">
+        <div class="p-6 text-center lg:text-left">
+            <h1 class="text-xl font-black text-slate-900 italic lg:block hidden">FELI<span class="text-pink-500">STAFF</span></h1>
+            <div class="w-10 h-10 bg-pink-500 rounded-xl flex lg:hidden items-center justify-center mx-auto shadow-lg">
+                <i class="fa-solid fa-box-open text-white"></i>
+            </div>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-2 mt-4">
+            <a href="#" class="flex items-center justify-center lg:justify-start gap-4 bg-slate-900 text-white p-4 rounded-2xl transition shadow-xl shadow-slate-200">
+                <i class="fa-solid fa-house-chimney text-sm"></i>
+                <span class="text-[11px] font-black uppercase tracking-widest lg:block hidden">Overview</span>
+            </a>
+            <a href="#" class="flex items-center justify-center lg:justify-start gap-4 text-slate-400 hover:bg-slate-50 p-4 rounded-2xl transition group">
+                <i class="fa-solid fa-boxes-stacked text-sm group-hover:text-pink-500"></i>
+                <span class="text-[11px] font-black uppercase tracking-widest lg:block hidden">Stock Update</span>
+            </a>
+            <a href="#" class="flex items-center justify-center lg:justify-start gap-4 text-slate-400 hover:bg-slate-50 p-4 rounded-2xl transition group">
+                <i class="fa-solid fa-truck-fast text-sm group-hover:text-pink-500"></i>
+                <span class="text-[11px] font-black uppercase tracking-widest lg:block hidden">Shipments</span>
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-50">
+            <a href="/logout" class="flex items-center justify-center lg:justify-start gap-4 text-red-400 font-black text-[10px] uppercase tracking-widest">
+                <i class="fa-solid fa-power-off"></i>
+                <span class="lg:block hidden">Sign Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 ml-20 lg:ml-64 p-8 lg:p-12">
+        
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h2 class="text-3xl font-black text-slate-900 tracking-tighter italic">Operational <span class="text-pink-500">Desk</span></h2>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.3em] mt-1">FeliStore Logistic Hub • Cirebon</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block">
+                    <p class="text-[11px] font-black text-slate-900 uppercase tracking-wider">Staff On Duty</p>
+                    <p class="text-[10px] font-medium text-slate-400 uppercase italic">Shift Pagi</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-200 to-slate-100 border-2 border-white shadow-lg overflow-hidden">
+                    <img src="https://ui-avatars.com/api/?name=Staff+Feli&background=ec4899&color=fff" alt="Staff">
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm flex items-center justify-between group hover:border-pink-200 transition-all cursor-pointer">
+                <div>
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2">Pending Shipments</p>
+                    <h3 class="text-4xl font-black text-slate-900 tracking-tighter">12 <span class="text-sm text-slate-300 font-medium tracking-normal">Packages</span></h3>
+                </div>
+                <div class="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-500 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-box text-xl"></i>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm flex items-center justify-between group hover:border-pink-200 transition-all cursor-pointer">
+                <div>
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2">Inventory Alerts</p>
+                    <h3 class="text-4xl font-black text-slate-900 tracking-tighter">04 <span class="text-sm text-slate-300 font-medium tracking-normal">Low Items</span></h3>
+                </div>
+                <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center text-red-500 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-[3rem] border border-slate-100 shadow-sm overflow-hidden">
+            <div class="p-8 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
+                <h4 class="text-[11px] font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    Recent In-Bound Orders
+                </h4>
+            </div>
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                        <th class="px-8 py-6">Reference</th>
+                        <th class="px-8 py-6">Product Item</th>
+                        <th class="px-8 py-6">Destination</th>
+                        <th class="px-8 py-6 text-right">Task</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50">
+                    <tr class="hover:bg-slate-50 transition-all cursor-default">
+                        <td class="px-8 py-6 text-xs font-bold text-slate-400">#FLS-882</td>
+                        <td class="px-8 py-6">
+                            <p class="text-xs font-black text-slate-700">Hoodie Charcoal XL</p>
+                            <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">Qty: 02 Unit</p>
+                        </td>
+                        <td class="px-8 py-6">
+                            <span class="text-[10px] font-black text-pink-500 uppercase tracking-widest bg-pink-50 px-3 py-1 rounded-lg italic">Tuparev, Cirebon</span>
+                        </td>
+                        <td class="px-8 py-6 text-right">
+                            <button class="bg-slate-900 text-white px-6 py-3 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-pink-600 transition shadow-lg shadow-slate-200">
+                                Ship Now
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>

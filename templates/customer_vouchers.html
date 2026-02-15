@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Koleksi Voucher - FeliStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fdf2f8; }
+        .ticket-cut { position: relative; }
+        .ticket-cut::before, .ticket-cut::after {
+            content: '';
+            position: absolute;
+            left: -12px;
+            width: 24px;
+            height: 24px;
+            background: #fdf2f8; /* Samakan dengan warna BG body */
+            border-radius: 50%;
+            z-index: 10;
+        }
+        .ticket-cut::before { top: -12px; }
+        .ticket-cut::after { bottom: -12px; }
+    </style>
+</head>
+<body class="p-6 md:p-12">
+
+    <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+            <div>
+                <h1 class="text-4xl font-black text-slate-900 tracking-tighter italic">VOUCHER <span class="text-pink-500">HUNTER</span></h1>
+                <p class="text-slate-500 font-bold text-xs uppercase tracking-[0.3em] mt-2">Klaim keuntunganmu sekarang, Amalia!</p>
+            </div>
+            <a href="/customer/dashboard" class="bg-white text-slate-900 px-6 py-3 rounded-2xl font-black text-[10px] uppercase shadow-sm hover:bg-slate-900 hover:text-white transition-all">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Kembali Belanja
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-white rounded-[2.5rem] shadow-xl shadow-pink-200/50 flex overflow-hidden group">
+                <div class="w-1/3 bg-pink-500 flex flex-col items-center justify-center text-white p-4 ticket-cut">
+                    <h3 class="text-3xl font-black">20%</h3>
+                    <p class="text-[8px] font-bold uppercase tracking-widest opacity-80">OFF</p>
+                </div>
+                <div class="w-2/3 p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-black text-slate-800 text-lg leading-tight uppercase">Diskon Mahasiswa IT</h4>
+                        <p class="text-[9px] text-pink-500 font-black mt-1 italic">S&K: Minimal belanja Rp 150.000</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-slate-300 tracking-widest">FELI_IT20</span>
+                        <button onclick="pilihVoucher('FELI_IT20', 30000, 150000)" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl font-black text-[9px] hover:bg-pink-600 transition-all uppercase">Pakai</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2.5rem] shadow-xl shadow-blue-200/50 flex overflow-hidden group">
+                <div class="w-1/3 bg-blue-500 flex flex-col items-center justify-center text-white p-4 ticket-cut">
+                    <i class="fa-solid fa-truck-fast text-3xl"></i>
+                    <p class="text-[8px] font-bold uppercase tracking-widest mt-2">FREE</p>
+                </div>
+                <div class="w-2/3 p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-black text-slate-800 text-lg leading-tight uppercase">Gratis Ongkir Extra</h4>
+                        <p class="text-[9px] text-blue-500 font-black mt-1 italic">S&K: Tanpa minimal belanja!</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-slate-300 tracking-widest">ONGKIR_FREE</span>
+                        <button onclick="pilihVoucher('ONGKIR_FREE', 15000, 0)" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl font-black text-[9px] hover:bg-blue-600 transition-all uppercase">Pakai</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2.5rem] shadow-xl shadow-yellow-200/50 flex overflow-hidden group">
+                <div class="w-1/3 bg-yellow-500 flex flex-col items-center justify-center text-white p-4 ticket-cut">
+                    <h3 class="text-2xl font-black">50rb</h3>
+                    <p class="text-[8px] font-bold uppercase tracking-widest opacity-80">CASHBACK</p>
+                </div>
+                <div class="w-2/3 p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-black text-slate-800 text-lg leading-tight uppercase">Sultan Weekend</h4>
+                        <p class="text-[9px] text-yellow-600 font-black mt-1 italic">S&K: Minimal belanja Rp 300.000</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-slate-300 tracking-widest">SULTAN50</span>
+                        <button onclick="pilihVoucher('SULTAN50', 50000, 300000)" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl font-black text-[9px] hover:bg-yellow-600 transition-all uppercase">Pakai</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+    function pilihVoucher(kode, nominal, minBelanja) {
+    // Tetap simpan ke localStorage agar fungsi checkout tidak berubah
+    localStorage.setItem('voucher_kode', kode);
+    localStorage.setItem('voucher_diskon', nominal);
+    localStorage.setItem('voucher_min_belanja', minBelanja);
+
+    // Ganti alert lama dengan SweetAlert2 yang mewah
+    Swal.fire({
+        title: '<span style="font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 800;">VOUCHER TERPILIH! ✨</span>',
+        html: `
+            <div style="font-family: 'Plus Jakarta Sans', sans-serif; text-align: center;">
+                <p style="font-size: 14px; color: #64748b; font-weight: 600;">Kode <b style="color: #db2777;">${kode}</b> berhasil diklaim.</p>
+                <div style="background: #fdf2f8; padding: 15px; border-radius: 20px; border: 2px dashed #fbcfe8; margin-top: 15px;">
+                    <p style="font-[10px]; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-bottom: 5px;">Syarat & Ketentuan</p>
+                    <p style="font-size: 13px; color: #475569; font-weight: 700;">Minimal Belanja: <span style="color: #db2777;">Rp ${minBelanja.toLocaleString()}</span></p>
+                </div>
+            </div>
+        `,
+        icon: 'success',
+        iconColor: '#db2777',
+        showConfirmButton: true,
+        confirmButtonText: 'LANJUT BELANJA',
+        confirmButtonColor: '#0f172a', // Warna Slate 900 biar senada dengan tombol dashboard
+        background: '#ffffff',
+        padding: '2rem',
+        borderRadius: '3rem',
+        customClass: {
+            popup: 'rounded-[3rem] shadow-2xl',
+            confirmButton: 'rounded-2xl px-8 py-4 font-black text-xs uppercase tracking-widest'
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // Pindah ke checkout setelah klik tombol
+            window.location.href = "/customer/checkout";
+        }
+    });
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pembayaran - FeliStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-sm w-full bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100">
+
+        <div class="bg-pink-600 p-6 text-center text-white">
+            <p class="text-[10px] font-bold opacity-80 uppercase tracking-widest mb-1">Total Tagihan</p>
+            <h2 class="text-3xl font-black italic">Rp {{ "{:,.0f}".format(order.total_price) }}</h2>
+            
+            <div class="mt-3 bg-black/10 py-1 px-3 rounded-full text-[9px] w-fit mx-auto font-bold uppercase">
+                ID: #FLS-{{ order.id }}
+            </div>
+        </div>
+
+        <div class="p-8 flex flex-col items-center">
+            <span class="text-[10px] font-black text-pink-500 uppercase mb-6 tracking-widest italic">✨ QRIS Dinamis FeliStore</span>
+
+            <div class="p-4 bg-white border-2 border-dashed border-pink-100 rounded-[2.5rem] mb-6 shadow-inner">
+                <img src="https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=PAYMENT_ORDER_{{ order.id }}_TOTAL_{{ order.total_price }}"
+                    class="w-56 h-56 rounded-2xl mx-auto" alt="QRIS FeliStore"
+                    onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=RETRY_PAYMENT_{{ order.id }}'">
+            </div>
+
+            <p class="text-[10px] text-slate-400 font-bold text-center leading-relaxed">
+                Silakan scan QRIS di atas menggunakan<br>
+                <span class="text-slate-600">DANA, OVO, GoPay, atau m-Banking</span>
+            </p>
+        </div>
+
+        <div class="p-8 pt-0">
+            <a href="{{ url_for('customer.my_orders') }}"
+                class="block w-full bg-slate-900 text-white py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest text-center hover:bg-pink-600 transition-all shadow-lg">
+                Konfirmasi Sudah Bayar
+            </a>
+            <p class="text-center text-[9px] text-slate-300 mt-4 italic font-bold">Batas Pembayaran: 24 Jam</p>
+        </div>
+    </div>
+
+</body>
+</html>
